@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#14181a">
+<meta name="description" content="Ficha de treino interativa de readaptação e hipertrofia">
+<title>Ficha de Treino — Readaptação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14181a;
+    --bg-2:#101314;
+    --surface:#1d2224;
+    --surface-2:#242a2c;
+    --surface-3:#2c3335;
+    --border:#333b3d;
+    --border-soft:#282e30;
+    --text:#edefea;
+    --text-dim:#9aa3a5;
+    --text-faint:#77817f;
+    --tape:#ff5c72;
+    --tape-dim:#5c2731;
+    --chalk:#e8c547;
+    --chalk-dim:#4a4022;
+    --mint:#67c98a;
+    --mint-dim:#1f3b2c;
+    --radius:14px;
+    --font-display:'Anton', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+    --safe-t:env(safe-area-inset-top, 0px);
+    --safe-b:env(safe-area-inset-bottom, 0px);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #1b2223 0%, transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    padding-bottom:calc(96px + var(--safe-b));
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--tape); color:#14181a;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  a,button,input,[role="button"],[role="tab"],[role="checkbox"]{font:inherit; color:inherit;}
+  button{-webkit-appearance:none; appearance:none;}
+  :focus-visible{outline:2px solid var(--tape); outline-offset:2px; border-radius:6px;}
+  .sr-only{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+    clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+
+  /* ---------- Header ---------- */
+  header.top{
+    padding:calc(22px + var(--safe-t)) 18px 14px;
+    border-bottom:1px solid var(--border-soft);
+    background:linear-gradient(180deg, var(--bg-2), var(--bg));
+    position:relative;
+    overflow:hidden;
+  }
+  header.top::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 14px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.18em;
+    color:var(--tape);
+    text-transform:uppercase;
+    font-weight:600;
+    display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{content:"●"; font-size:8px; color:var(--mint); animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+  h1.title{
+    font-family:var(--font-display);
+    font-weight:400;
+    font-size:clamp(30px, 8vw, 42px);
+    letter-spacing:.01em;
+    line-height:.95;
+    margin:6px 0 4px;
+    text-transform:uppercase;
+  }
+  .subtitle{color:var(--text-dim); font-size:13.5px; margin:0 0 16px; max-width:520px;}
+
+  .bio-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .bio-chip{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:8px 12px;
+    min-width:76px;
+  }
+  .bio-chip .k{font-size:9.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.08em; font-family:var(--font-mono);}
+  .bio-chip .v{font-family:var(--font-mono); font-size:14.5px; font-weight:600; color:var(--text); margin-top:2px;}
+  .bio-chip.accent .v{color:var(--chalk);}
+
+  /* ---------- Tabs ---------- */
+  nav.tabs{
+    position:sticky; top:0; z-index:40;
+    display:flex; gap:6px; overflow-x:auto;
+    padding:calc(10px + var(--safe-t)) 14px 10px;
+    background:rgba(20,24,26,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border-soft);
+    scrollbar-width:none;
+  }
+  nav.tabs::-webkit-scrollbar{display:none;}
+  .tab-btn{
+    flex:0 0 auto;
+    font-family:var(--font-mono);
+    font-size:12.5px; font-weight:600;
+    letter-spacing:.03em;
+    color:var(--text-dim);
+    background:var(--surface);
+    border:1px solid var(--border);
+    padding:11px 14px;
+    min-height:40px;
+    border-radius:999px;
+    cursor:pointer;
+    display:flex; align-items:center; gap:7px;
+    transition:background .15s, color .15s, border-color .15s;
+    white-space:nowrap;
+  }
+  .tab-btn .dot{width:6px;height:6px;border-radius:50%; background:var(--text-faint); transition:background .15s;}
+  .tab-btn.done .dot{background:var(--mint);}
+  .tab-btn.active{
+    background:var(--text); color:var(--bg); border-color:var(--text);
+  }
+  .tab-btn.active .dot{background:var(--tape);}
+
+  main{padding:18px 14px 8px; max-width:640px; margin:0 auto;}
+  section.panel{display:none;}
+  section.panel.active{display:block; animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);}}
+
+  /* ---------- Barbell progress ---------- */
+  .barbell{
+    display:flex; align-items:center; gap:0;
+    margin:4px 0 18px;
+    padding:14px 10px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+  }
+  .barbell .sleeve{width:8px; height:22px; background:var(--surface-3); border-radius:3px; flex:0 0 auto;}
+  .barbell .track{flex:1; display:flex; gap:3px; align-items:center; padding:0 6px;}
+  .plate-seg{
+    flex:1; height:5px; border-radius:3px; background:var(--surface-3);
+    transition:background .3s, box-shadow .3s;
+  }
+  .plate-seg.filled{background:var(--tape); box-shadow:0 0 8px rgba(255,92,114,.5);}
+  .panel-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2px;}
+  .panel-head h2{
+    font-family:var(--font-display); font-weight:400; text-transform:uppercase;
+    font-size:22px; margin:0; letter-spacing:.01em;
+  }
+  .panel-count{font-family:var(--font-mono); font-size:12px; color:var(--text-dim);}
+  .panel-meta{font-size:12.5px; color:var(--text-dim); margin:2px 0 14px;}
+
+  /* ---------- Exercise cards ---------- */
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    margin-bottom:12px;
+    overflow:hidden;
+    transition:border-color .2s;
+  }
+  .card.complete{border-color:var(--mint-dim);}
+  .card-head{
+    padding:14px 14px 10px;
+    display:flex; justify-content:space-between; gap:10px;
+  }
+  .card-num{
+    font-family:var(--font-mono); font-size:11px; color:var(--text-faint);
+    display:block; margin-bottom:2px;
+  }
+  .card-title{font-size:15.5px; font-weight:700; line-height:1.25; margin:0;}
+  .card.complete .card-title{color:var(--mint);}
+  .badge-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px;}
+  .badge{
+    font-family:var(--font-mono); font-size:11px; font-weight:600;
+    padding:4px 8px; border-radius:6px;
+    background:var(--surface-2); color:var(--text-dim);
+    border:1px solid var(--border-soft);
+  }
+  button.badge{cursor:pointer; text-align:left;}
+  .badge.rest{cursor:pointer; color:var(--chalk); border-color:var(--chalk-dim); min-height:32px; padding:8px 10px;}
+  .badge.rest:active{background:var(--chalk-dim);}
+
+  .card-body{padding:0 14px 14px;}
+  .tech{
+    font-size:12.5px; line-height:1.5; color:var(--text-dim);
+    background:var(--surface-2); border-radius:10px; padding:10px 12px;
+    margin-top:10px;
+  }
+  .tech b{color:var(--text);}
+
+  .sets-row{display:flex; align-items:center; gap:10px; margin-top:12px; flex-wrap:wrap;}
+  .sets-label{font-family:var(--font-mono); font-size:10.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.06em; width:100%;}
+  .plates{display:flex; gap:8px; flex-wrap:wrap;}
+  .plate-btn{
+    width:44px; height:44px; border-radius:50%;
+    border:2px solid var(--border);
+    background:var(--surface-2);
+    color:var(--text-dim);
+    font-family:var(--font-mono); font-weight:700; font-size:13px;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; position:relative;
+    transition:transform .12s, background .15s, border-color .15s, color .15s;
+  }
+  .plate-btn::after{
+    content:""; position:absolute; inset:6px; border-radius:50%; border:1px solid currentColor; opacity:.25;
+  }
+  .plate-btn:active{transform:scale(0.92);}
+  .plate-btn.on{
+    background:var(--tape); border-color:var(--tape); color:#1a0d10;
+  }
+  .plate-btn.on::after{border-color:#1a0d10;}
+  @keyframes pop{0%{transform:scale(1);}45%{transform:scale(1.18);}100%{transform:scale(1);}}
+  .plate-btn.just-set{animation:pop .28s ease;}
+
+  .load-row{display:flex; align-items:center; gap:8px; margin-top:12px;}
+  .load-row label{font-size:11.5px; color:var(--text-faint); font-family:var(--font-mono);}
+  .load-row input{
+    width:70px; background:var(--bg-2); border:1px solid var(--border);
+    border-radius:8px; color:var(--text); font-family:var(--font-mono);
+    padding:6px 8px; font-size:13px; font-weight:600;
+  }
+  .load-row input:focus{outline:none; border-color:var(--tape);}
+  .load-row span.unit{font-size:11.5px; color:var(--text-faint);}
+
+  /* simple checklist items (mobility / core / stretch / yoga) */
+  .simple-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:13px 14px; margin-bottom:10px; display:flex; gap:12px; align-items:flex-start;
+    cursor:pointer; transition:border-color .2s, background .2s;
+    width:100%; text-align:left;
+  }
+  .simple-card.on{border-color:var(--mint-dim); background:var(--surface-2);}
+  .check{
+    flex:0 0 auto; width:24px; height:24px; border-radius:7px; border:2px solid var(--border);
+    display:flex; align-items:center; justify-content:center; margin-top:1px;
+    transition:background .15s, border-color .15s;
+  }
+  .simple-card.on .check{background:var(--mint); border-color:var(--mint);}
+  .check svg{width:14px; height:14px; opacity:0; transition:opacity .1s;}
+  .simple-card.on .check svg{opacity:1;}
+  .simple-content{flex:1; display:flex; flex-direction:column;}
+  .simple-title{font-size:14.5px; font-weight:700; margin:0 0 3px;}
+  .simple-card.on .simple-title{color:var(--mint); text-decoration:line-through; text-decoration-color:var(--mint-dim);}
+  .simple-sub{font-size:11.5px; color:var(--chalk); font-family:var(--font-mono); margin-bottom:4px;}
+  .simple-desc{font-size:12.5px; color:var(--text-dim); line-height:1.5;}
+  .group-label{
+    font-family:var(--font-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--text-faint); margin:20px 0 8px; display:flex; align-items:center; gap:8px;
+  }
+  .group-label::after{content:""; flex:1; height:1px; background:var(--border-soft);}
+  .group-label:first-of-type{margin-top:0;}
+
+  /* dashboard */
+  .diag-row{
+    background:var(--surface); border:1px solid var(--border); border-radius:12px;
+    padding:12px 14px; margin-bottom:8px;
+  }
+  .diag-row .k{font-size:11px; font-family:var(--font-mono); color:var(--tape); text-transform:uppercase; letter-spacing:.05em; margin-bottom:4px; font-weight:700;}
+  .diag-row .v{font-size:13px; color:var(--text-dim); line-height:1.5;}
+
+  /* rest timer overlay */
+  .timer-bar{
+    position:fixed; left:0; right:0; bottom:calc(78px + var(--safe-b)); z-index:60;
+    display:flex; justify-content:center; pointer-events:none;
+    transform:translateY(120%); transition:transform .28s ease;
+  }
+  .timer-bar.show{transform:translateY(0);}
+  .timer-card{
+    pointer-events:auto;
+    background:var(--chalk); color:#1a1608;
+    border-radius:999px; padding:10px 10px 10px 20px;
+    display:flex; align-items:center; gap:14px;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+    font-family:var(--font-mono);
+  }
+  .timer-card .tnum{font-size:20px; font-weight:700; min-width:48px;}
+  .timer-card button{
+    border:none; background:#1a1608; color:var(--chalk);
+    width:34px; height:34px; border-radius:50%; font-size:15px; cursor:pointer;
+  }
+
+  /* bottom summary */
+  footer.summary{
+    position:fixed; bottom:0; left:0; right:0; z-index:50;
+    background:rgba(20,24,26,0.94); backdrop-filter:blur(10px);
+    border-top:1px solid var(--border-soft);
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    display:flex; align-items:center; gap:14px;
+  }
+  .ring{
+    width:44px; height:44px; border-radius:50%; flex:0 0 auto;
+    background:conic-gradient(var(--tape) calc(var(--pct,0)*1%), var(--surface-3) 0);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .ring::before{
+    content:""; width:34px; height:34px; border-radius:50%; background:var(--bg);
+  }
+  .ring span{position:absolute; font-family:var(--font-mono); font-size:10.5px; font-weight:700;}
+  .ring-wrap{position:relative; display:flex; align-items:center; justify-content:center;}
+  .summary-text{flex:1;}
+  .summary-text .st1{font-size:13px; font-weight:700;}
+  .summary-text .st2{font-size:11px; color:var(--text-dim); font-family:var(--font-mono);}
+  .reset-btn{
+    background:transparent; border:1px solid var(--border); color:var(--text-dim);
+    font-family:var(--font-mono); font-size:11px; padding:9px 12px; border-radius:9px; cursor:pointer;
+  }
+  .reset-btn:active{background:var(--surface-2);}
+
+  .toast{
+    position:fixed; top:calc(14px + var(--safe-t)); left:50%; transform:translateX(-50%) translateY(-140%);
+    background:var(--mint); color:#0c1f14; font-family:var(--font-mono); font-weight:700; font-size:12.5px;
+    padding:9px 16px; border-radius:999px; z-index:80; transition:transform .3s ease;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0);}
+
+  @keyframes ringPop{0%{transform:scale(1);}40%{transform:scale(1.15);}100%{transform:scale(1);}}
+  .ring.celebrate{animation:ringPop .5s ease;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="eyebrow">Fase 1 · Readaptação &amp; Progressão Dupla</div>
+  <h1 class="title">Ficha de Treino</h1>
+  <p class="subtitle">Hipertrofia funcional com correção postural · RIR 2–3 · Semanas 1 a 4. Toque nos círculos pra marcar as séries e no descanso pra cronometrar.</p>
+  <div class="bio-row">
+    <div class="bio-chip"><div class="k">Idade</div><div class="v">19</div></div>
+    <div class="bio-chip"><div class="k">Peso</div><div class="v">61,5kg</div></div>
+    <div class="bio-chip"><div class="k">Altura</div><div class="v">1,73m</div></div>
+    <div class="bio-chip accent"><div class="k">IMC</div><div class="v">20,6</div></div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="Seções da ficha de treino"></nav>
+
+<main id="main" aria-live="polite"></main>
+
+<div class="timer-bar" id="timerBar" role="timer" aria-live="off">
+  <div class="timer-card">
+    <div class="tnum" id="timerNum">00:00</div>
+    <button id="timerCancel" aria-label="Cancelar cronômetro de descanso" type="button">✕</button>
+  </div>
+</div>
+
+<footer class="summary">
+  <div class="ring-wrap">
+    <div class="ring" id="ring" style="--pct:0" aria-hidden="true"></div>
+    <span id="ringPct">0%</span>
+  </div>
+  <div class="summary-text">
+    <div class="st1" id="sumTitle">Vamos começar</div>
+    <div class="st2" id="sumSub">0 de 0 concluídos</div>
+  </div>
+  <button class="reset-btn" id="resetBtn" type="button">Reiniciar aba</button>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ================= DATA ================= */
+const WORKOUTS = [
+  { id:'a', label:'Treino A', day:'Segunda', focus:'Quadríceps, Adutores & Panturrilha',
+    exercises:[
+      {n:'Agachamento Sumô c/ Halter ou Barra', s:3, r:'10–12', rest:90, cad:'3011 (pausa 1s)', tech:'Pés afastados, joelhos apontando pra ponta dos pés. <b>Foco em quadríceps e adutores.</b>'},
+      {n:'Leg Press 45° (Base Larga)', s:3, r:'10–12', rest:90, cad:'3010', tech:'Pés na largura do quadril. <b>Não trave os joelhos</b> no topo. Amplitude máxima sem retroversão pélvica.'},
+      {n:'Cadeira Extensora', s:3, r:'12–15', rest:60, cad:'2012 (pausa 2s)', tech:'Ajuste o encosto pro joelho alinhar com o eixo da máquina. <b>Esprema o quadríceps por 2s</b> no topo.'},
+      {n:'Cadeira / Máquina Adutora', s:3, r:'12–15', rest:60, cad:'2011', tech:'Trabalho isolado pra parte interna da coxa. <b>Controle total</b> na fase de retorno, sem soltar o peso.'},
+      {n:'Gêmeos Sentado (Panturrilhas)', s:4, r:'12–15', rest:60, cad:'3111 (pausa 1s)', tech:'Desça o calcanhar ao máximo e suba na ponta dos pés <b>espremendo 1s no topo.</b>'},
+      {n:'Prancha Frontal Ventral', s:3, r:'30–45s', rest:45, cad:'Isometria', tech:'Umbigo pra dentro, glúteos contraídos. <b>Não deixe a lombar arquear.</b>'},
+    ]},
+  { id:'b', label:'Treino B', day:'Terça', focus:'Costas, Ombros & Bíceps (foco postural)',
+    exercises:[
+      {n:'Puxada Alta Aberta à Frente', s:3, r:'10–12', rest:75, cad:'3011', tech:'Tracione as escápulas pra baixo <b>antes</b> de puxar a barra até o peito.'},
+      {n:'Remada Baixa Neutra / Aberta', s:3, r:'10–12', rest:75, cad:'3011 (espremer)', tech:'Puxe a manopla em direção ao umbigo, peito pra fora. <b>Corrige ombros caídos.</b>'},
+      {n:'Crucifixo Invertido no Cabo/Halter', s:3, r:'12–15', rest:60, cad:'2011', tech:'Foco no deltoide posterior. <b>Abre o peitoral</b> e reativa a postura anatômica.'},
+      {n:'Elevação Lateral c/ Halteres', s:3, r:'12–15', rest:60, cad:'2011', tech:'Cotovelos levemente flexionados, eleve até a linha dos ombros <b>sem dar impulso.</b>'},
+      {n:'Rosca Direta no Cabo ou Halteres', s:3, r:'10–12', rest:60, cad:'3010', tech:'Cotovelos fixos ao lado do corpo. <b>Descida lenta</b> pra hipertrofia de braço.'},
+      {n:'Abdominal Infra na Barra / Banco', s:3, r:'12–15', rest:60, cad:'2011', tech:'Eleve o quadril e não só as pernas. <b>Fortalece a porção inferior</b> do abdômen.'},
+    ]},
+  { id:'c', label:'Treino C', day:'Quinta', focus:'Pernas Completo, Glúteos & Estabilidade Pélvica',
+    exercises:[
+      {n:'Elevação Pélvica com Barra', s:3, r:'10–12', rest:90, cad:'2012 (pausa 2s)', tech:'Pelve neutra no topo, queixo pra baixo. <b>Fortalece glúteos e estabiliza a lombar.</b>'},
+      {n:'Agachamento Búlgaro / Passada', s:3, r:'10/perna', rest:75, cad:'3010', tech:'Tronco levemente inclinado à frente. <b>Excelente pra quadríceps e estabilidade.</b>'},
+      {n:'Mesa Flexora', s:3, r:'12', rest:60, cad:'3011', tech:'Manutenção de posterior com volume moderado. <b>Quadril colado no banco.</b>'},
+      {n:'Cadeira Extensora (série final)', s:3, r:'12–15', rest:60, cad:'2011', tech:'Foco em exaurir os quadríceps com <b>técnica perfeita</b> e amplitude completa.'},
+      {n:'Panturrilha em Pé (Smith / Degrau)', s:4, r:'12–15', rest:60, cad:'3111', tech:'Maior foco no gastrocnêmio. <b>Alongue bem</b> no ponto mais baixo do movimento.'},
+    ]},
+  { id:'d', label:'Treino D', day:'Sexta/Sábado', focus:'Peitoral Superior, Tríceps & Core',
+    exercises:[
+      {n:'Supino Inclinado c/ Halteres', s:3, r:'10–12', rest:75, cad:'3010', tech:'Banco a 30°–45°. <b>Expande a caixa torácica</b> e trabalha peitoral superior.'},
+      {n:'Desenvolvimento c/ Halteres Sentado', s:3, r:'10–12', rest:75, cad:'3010', tech:'Coluna bem apoiada no banco, <b>cotovelos no plano escapular.</b>'},
+      {n:'Tríceps Corda na Polia', s:3, r:'10–12', rest:60, cad:'2011', tech:'Abra a corda na parte inferior pra <b>máxima contração</b> do tríceps.'},
+      {n:'Tríceps Testa no Cabo / Halteres', s:3, r:'12', rest:60, cad:'3010', tech:'Trabalha a cabeça longa do tríceps. <b>Cotovelos apontados pro teto.</b>'},
+      {n:'Rosca Martelo c/ Halteres', s:3, r:'10–12', rest:60, cad:'3010', tech:'Pegada neutra. <b>Dá volume ao antebraço</b> e desenvolve o braquial.'},
+      {n:'Abdominal Supra Declinado', s:3, r:'12–15', rest:60, cad:'2011', tech:'Enrole a coluna projetando as costelas em direção ao quadril <b>sem puxar o pescoço.</b>'},
+    ]},
+];
+
+const SIMPLE_TABS = [
+  { id:'mob', label:'Mobilidade', title:'Mobilidade & Ativação Pré-Treino', meta:'5 a 7 minutos, antes de qualquer treino de força.',
+    groups:[
+      {label:'Todos os treinos', items:[
+        {n:'Gato-Vaca (Cat-Cow)', sub:'10 repetições · coluna torácica e lombar', d:'Em 4 apoios, alterne entre arcar a coluna pra cima e selar pra baixo com controle.'},
+        {n:'Rotação Torácica em 4 Apoios', sub:'10 reps/lado · torácica e peitoral', d:'Mão na nuca, leve o cotovelo em direção ao teto abrindo o peitoral pra soltar os ombros.'},
+        {n:"World's Greatest Stretch", sub:'5 reps/lado · quadril, posterior e torácica', d:'Passada longa à frente, apoie as mãos no chão e gire o braço do mesmo lado pra cima.'},
+      ]},
+      {label:'Dias de pernas (A/C)', items:[
+        {n:'Agachamento Profundo com Pausa', sub:'1x 45s · tornozelo e quadril', d:'Agache sem peso, segure em apoio e force o joelho pra fora mantendo o calcanhar no chão.'},
+        {n:'Ativação de Glúteo (Ponte Pélvica)', sub:'2x 15 (pausa 2s) · glúteos', d:"Deitada, eleve o quadril espremendo o glúteo no topo pra 'acordar' o músculo."},
+        {n:'Mobilidade de Tornozelo na Parede', sub:'10 reps/lado · dorsiflexão', d:'Pé a 10cm da parede, leve o joelho até encostar sem tirar o calcanhar do chão.'},
+      ]},
+      {label:'Dias de superiores (B/D)', items:[
+        {n:'Passagem de Bastão / Elástico', sub:'12 repetições · ombros e peitoral', d:'Segure um bastão amplo e passe da frente pra trás do corpo sem dobrar os cotovelos.'},
+        {n:'Rotação Externa de Ombro c/ Elástico', sub:'2x 12 · manguito rotador', d:'Cotovelo colado ao corpo, rode o antebraço pra fora ativando os estabilizadores.'},
+      ]},
+    ]},
+  { id:'pos', label:'Pós-Treino', title:'Alongamento & Liberação Pós-Treino', meta:'5 a 7 minutos, logo após o treino de força.',
+    groups:[
+      {label:'Todos os treinos', items:[
+        {n:"Postura da Criança (Child's Pose)", sub:'1 minuto · lombar, dorsal e mente', d:'De joelhos, sente nos calcanhares e estenda os braços à frente no chão. Respire fundo.'},
+      ]},
+      {label:'Dias de pernas (A/C)', items:[
+        {n:'Alongamento de Flexores de Quadril (Psoas)', sub:'45s/lado · psoas/ilíaco', d:'Ajoelhada, dê um passo à frente e projete o quadril pra frente. Chave pra hiperlordose.'},
+        {n:'Alongamento de Quadríceps em Pé', sub:'30s/lado · quadríceps', d:'Puxe o pé em direção ao glúteo mantendo os joelhos alinhados e o quadril à frente.'},
+        {n:'Alongamento de Borboleta (Adutores)', sub:'1 minuto · parte interna da coxa', d:'Sinta a parte interna da coxa alongar empurrando os joelhos suavemente pra baixo.'},
+        {n:'Liberação c/ Rolo/Bolinha em Panturrilha/Glúteo', sub:'1 min/lado · panturrilha e glúteo', d:'Role devagar sobre os pontos de tensão pra desfazer nós de contração muscular.'},
+      ]},
+      {label:'Dias de superiores (B/D)', items:[
+        {n:'Alongamento Peitoral no Marco da Porta', sub:'45s/lado · peitoral maior/menor', d:'Apoie o antebraço na parede e rode o tronco pro lado oposto. Reduz a cifose.'},
+        {n:'Alongamento de Tríceps e Latíssimo', sub:'30s/lado · tríceps e dorsal', d:'Puxe o cotovelo atrás da cabeça inclinando suavemente o tronco pro lado oposto.'},
+        {n:'Alongamento de Trapézio e Pescoço', sub:'30s/lado · trapézio e cervical', d:'Incline a cabeça pro lado puxando suavemente. Alivia tensão de tela/postura.'},
+      ]},
+    ]},
+  { id:'core', label:'Core', title:'Fortalecimento do Core & Proteção Lombar', meta:'Encaixe 2 a 3x na semana, nos dias mais leves.',
+    groups:[
+      {label:'Circuito', items:[
+        {n:'Prancha Frontal Ventral', sub:'3x 30–45s · transverso do abdômen', d:'Apoie os antebraços e a ponta dos pés. Corpo reto como tábua. Respire sem soltar a barriga.'},
+        {n:'Deadbug (Inseto Morto)', sub:'3x 10–12/lado · core profundo', d:'Deitada de costas, lombar presa no chão. Estenda braço e perna opostos expirando o ar.'},
+        {n:'Bird-Dog (Cão-Ponteiro)', sub:'3x 10–12/lado · eretores e glúteo', d:'Em 4 apoios, estenda braço e perna opostos alinhados à coluna sem girar o quadril.'},
+        {n:'Abdominal Infra na Barra/Banco', sub:'3x 12–15 · infra-abdominal', d:'Puxe os joelhos em direção ao peito elevando a pelve no final. Expire ao subir.'},
+        {n:'Abdominal Supra Declinado', sub:'3x 12–15 · reto abdominal', d:'Curve a coluna projetando as costelas em direção ao quadril sem puxar a cabeça.'},
+        {n:'Prancha Lateral Sustentada', sub:'3x 20–30s/lado · oblíquos e quadrado lombar', d:'Corpo de lado apoiado no antebraço. Eleve o quadril mantendo a linha reta.'},
+      ]},
+    ]},
+  { id:'yoga', label:'Yoga & Pilates', title:'Sessão de Yoga, Pilates & Flexibilidade', meta:'Fim de semana · regeneração ativa.',
+    groups:[
+      {label:'1. Preparação', items:[
+        {n:'Respiração Diafragmática', sub:'3 minutos · calma e conexão', d:'Inspire pelo nariz expandindo a barriga em 4s e expire em 6s soltando o ar.'},
+        {n:'Saudação ao Sol', sub:'3 ciclos lentos · aquecimento global', d:'Fluidez entre prancha, cachorro olhando pra baixo e dobra à frente.'},
+      ]},
+      {label:'2. Pilates', items:[
+        {n:'The Hundred', sub:'100 pulsações · ativação de core', d:'Deitada, eleve os ombros do chão e pernas a 45°. Pulse os braços ritmicamente.'},
+        {n:'Postura da Ponte Unilateral', sub:'2x 10/lado · glúteos e isquiotibiais', d:'Eleve o quadril com apenas uma perna apoiada. Alinha a pelve e fortalece.'},
+        {n:'Swimmer / Nadador', sub:'3x 30s · fortalecimento de costas', d:'De barriga pra baixo, eleve braços e pernas alternando rápido.'},
+      ]},
+      {label:'3. Yoga', items:[
+        {n:'Guerreiro I e II', sub:'45s/lado · força nas pernas', d:'Base forte nas pernas, peitoral aberto. Conecta mente e estabilidade.'},
+        {n:'Postura do Pombo (Pigeon Pose)', sub:'1–2 min/lado · abertura de quadril', d:'Perna dobrada à frente e a outra estendida atrás. Solta glúteos e psoas.'},
+        {n:'Cachorro Olhando pra Baixo', sub:'1 minuto · cadeia posterior', d:'Empurre o chão com as mãos projetando o quadril pro teto.'},
+      ]},
+      {label:'4. Relaxamento', items:[
+        {n:'Torção de Coluna Deitada', sub:'1 min/lado · descompressão', d:'Deitada, dobre os joelhos e deixe cair pro lado olhando pro lado oposto.'},
+        {n:'Pernas Elevadas na Parede', sub:'3–5 minutos · retorno venoso', d:'Encoste o bumbum na parede e eleve as pernas retas. Desacelere.'},
+        {n:'Savasana', sub:'3–5 minutos · integração', d:'Deitada completamente relaxada. Solte toda a tensão muscular.'},
+      ]},
+    ]},
+
+  { id:'cardio', label:'Cardio', title:'Cardio de Baixo Impacto', meta:'2x por semana — sustenta o condicionamento sem atrapalhar o ganho de massa.',
+    groups:[
+      {label:'Por que pouco cardio agora', info:true, items:[
+        {k:'Objetivo da fase', v:'Você está em superávit calórico pra hipertrofia. Cardio em excesso compete com a recuperação e pode travar o ganho de peso — por isso o volume aqui é propositalmente baixo.'},
+        {k:'Intensidade alvo', v:'Zona 2 (LISS): 60–70% da FC máxima estimada (≈220 − idade). Você deve conseguir manter uma conversa com fôlego, sem ficar ofegante.'},
+        {k:'Modalidade recomendada', v:'Esteira inclinada (caminhada rápida), bike ergométrica ou elíptico. Baixo impacto pra proteger a lombar — evite corrida/HIIT nessa fase.'},
+        {k:'Ordem na sessão', v:'Sempre depois do treino de força, nunca antes — força em primeiro lugar pra não comprometer a técnica e a geração de força nos exercícios principais.'},
+        {k:'Dias de perna (A/C)', v:'Sem cardio adicional. As pernas já recebem volume alto nesses dias; cardio extra atrapalharia a recuperação de quadríceps/glúteos.'},
+      ]},
+      {label:'Terça · após o Treino B', items:[
+        {n:'Cardio LISS — esteira inclinada ou bike', sub:'15–20 min · zona 2 (60–70% FCmáx)', d:'Inclinação de 5–8% na esteira em ritmo de caminhada firme, ou bike em cadência constante. Encerra a sessão de upper body sem roubar energia da força.'},
+      ]},
+      {label:'Sexta/Sábado · após o Treino D', items:[
+        {n:'Cardio LISS — esteira inclinada ou bike', sub:'15–20 min · zona 2 (60–70% FCmáx)', d:'Mesmo protocolo de terça. Se preferir, pode migrar pra elíptico pra variar o estímulo articular.'},
+      ]},
+      {label:'Progressão (semana 5 em diante)', info:true, items:[
+        {k:'Se o peso estabilizar', v:'Pode subir gradualmente pra 20–25 min por sessão, mantendo as 2x/semana, antes de considerar uma 3ª sessão.'},
+        {k:'Sinal de alerta', v:'Se notar dificuldade em ganhar peso ou queda de performance na academia, é sinal de reduzir o cardio antes de reduzir comida.'},
+      ]},
+    ]},
+];
+
+const NUTRI = [
+  {k:'Proteína', v:'1,6–2,2g por kg de peso corporal/dia, distribuída em 3–5 refeições — referência da literatura de nutrição esportiva pra maximizar síntese proteica muscular.'},
+  {k:'Superávit calórico', v:'Cerca de 300–500 kcal acima da manutenção. Ajuste conforme a curva de peso semanal: pouco ganho, aumenta; ganho rápido demais, reduz.'},
+  {k:'Hidratação', v:'~35ml de água por kg de peso corporal/dia, mais em dias de treino ou calor.'},
+  {k:'Sono', v:'7–9h por noite. É a janela onde acontece a maior parte da síntese proteica e da liberação de hormônio do crescimento.'},
+  {k:'Timing pós-treino', v:'Uma refeição com proteína e carboidrato até ~2h após o treino ajuda na recuperação — mas o total do dia pesa mais que o horário exato.'},
+];
+const DIAG = [
+  {k:'Cervicotorácica', v:'Leve protrusão de ombros — cifose funcional por tempo excessivo em posição sentada.'},
+  {k:'Lombopélvica', v:'Tendência à hiperlordose lombar e encurtamento do psoas. Dores ocasionais na lombar.'},
+  {k:'Mobilidade', v:'Necessidade urgente de liberação do peitoral e dos flexores de quadril.'},
+  {k:'Prioridades de fortalecimento', v:'Glúteos (estabilização pélvica), core profundo e deltoide posterior/dorsais.'},
+];
+const METAS = [
+  {k:'Evolução de peso', v:'53,0kg → 61,5kg (+8,5kg) desde o início da fase — IMC atual 20,6 (peso saudável). Superávit calórico limpo continua sendo prioridade pra sustentar a hipertrofia.'},
+  {k:'Prioridade máxima 1', v:'Membros inferiores: quadríceps, com ênfase na parte interna da coxa (adutores) e panturrilhas.'},
+  {k:'Prioridade máxima 2', v:'Costas desenhadas, ombros marcados (deltoide lateral/posterior) e abdômen rígido.'},
+  {k:'Ponto de preservação', v:'Isquiotibiais já têm boa definição nativa — manter volume moderado.'},
+  {k:'Fase do treino', v:'Fase 1: readaptação e progressão dupla (semanas 1 a 4), RIR 2–3.'},
+  {k:'Frequência', v:'4 treinos semanais + cardio leve 2x/semana + 1 sessão de yoga/pilates no fim de semana + alongamento diário.'},
+];
+
+/* ================= STATE ================= */
+let STATE = { sets:{}, load:{}, simple:{} };
+let ACTIVE = 'dash';
+let timerInterval = null;
+
+async function loadState(){
+  try{
+    const res = await window.storage.get('treino-progress-v1');
+    if(res && res.value) STATE = JSON.parse(res.value);
+  }catch(e){ /* nada salvo ainda */ }
+}
+async function saveState(){
+  try{ await window.storage.set('treino-progress-v1', JSON.stringify(STATE)); }catch(e){}
+}
+
+/* ================= BUILD TABS ================= */
+const ALL_TABS = [{id:'dash', label:'Painel'}, ...WORKOUTS.map(w=>({id:w.id,label:w.label})), ...SIMPLE_TABS.map(t=>({id:t.id,label:t.label}))];
+
+function renderTabs(){
+  const nav = document.getElementById('tabs');
+  nav.innerHTML = '';
+  ALL_TABS.forEach((t,i)=>{
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tab-btn' + (t.id===ACTIVE ? ' active' : '');
+    b.id = `tab-${t.id}`;
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-selected', t.id===ACTIVE ? 'true' : 'false');
+    b.setAttribute('aria-controls','main');
+    b.tabIndex = t.id===ACTIVE ? 0 : -1;
+    b.innerHTML = `<span class="dot" aria-hidden="true"></span>${t.label}`;
+    b.onclick = ()=>{ ACTIVE = t.id; renderAll(); };
+    b.onkeydown = (ev)=>{
+      let ni = null;
+      if(ev.key==='ArrowRight') ni = (i+1) % ALL_TABS.length;
+      else if(ev.key==='ArrowLeft') ni = (i-1+ALL_TABS.length) % ALL_TABS.length;
+      else if(ev.key==='Home') ni = 0;
+      else if(ev.key==='End') ni = ALL_TABS.length-1;
+      if(ni!==null){
+        ev.preventDefault();
+        ACTIVE = ALL_TABS[ni].id;
+        renderAll();
+        document.getElementById(`tab-${ALL_TABS[ni].id}`)?.focus();
+      }
+    };
+    nav.appendChild(b);
+  });
+  const main = document.getElementById('main');
+  main.setAttribute('role','tabpanel');
+  main.setAttribute('aria-labelledby', `tab-${ACTIVE}`);
+}
+
+/* ================= DASHBOARD ================= */
+function renderDashboard(){
+  const el = document.createElement('section');
+  el.className = 'panel active';
+  let diagHtml = DIAG.map(d=>`<div class="diag-row"><div class="k">${d.k}</div><div class="v">${d.v}</div></div>`).join('');
+  let metaHtml = METAS.map(d=>`<div class="diag-row"><div class="k">${d.k}</div><div class="v">${d.v}</div></div>`).join('');
+  let nutriHtml = NUTRI.map(d=>`<div class="diag-row"><div class="k">${d.k}</div><div class="v">${d.v}</div></div>`).join('');
+  el.innerHTML = `
+    <div class="panel-head"><h2>Painel</h2></div>
+    <p class="panel-meta">Diagnóstico postural, metas de hipertrofia e nutrição de apoio usados como base pra prescrição.</p>
+    <div class="group-label">Diagnóstico postural</div>
+    ${diagHtml}
+    <div class="group-label">Metas & plano de ação</div>
+    ${metaHtml}
+    <div class="group-label">Nutrição de apoio</div>
+    ${nutriHtml}
+    <p class="panel-meta" style="margin-top:4px;">Diretrizes gerais de referência — ajustes finos dependem de acompanhamento nutricional individual.</p>
+  `;
+  return el;
+}
+
+/* ================= WORKOUT PANEL ================= */
+function totalSetsOf(w){ return w.exercises.reduce((a,e)=>a+e.s,0); }
+function doneSetsOf(w){
+  let d=0;
+  w.exercises.forEach((e,ei)=>{
+    for(let si=0; si<e.s; si++){ if(STATE.sets[key(w.id,ei,si)]) d++; }
+  });
+  return d;
+}
+function key(wid,ei,si){ return `${wid}:${ei}:${si}`; }
+
+function renderWorkout(w){
+  const el = document.createElement('section');
+  el.className = 'panel active';
+  const total = totalSetsOf(w);
+  const done = doneSetsOf(w);
+
+  const segs = w.exercises.map((e,ei)=>{
+    let filled = 0;
+    for(let si=0; si<e.s; si++) if(STATE.sets[key(w.id,ei,si)]) filled++;
+    return `<div class="plate-seg ${filled===e.s?'filled':''}"></div>`;
+  }).join('');
+
+  const cards = w.exercises.map((e,ei)=>{
+    const doneCount = Array.from({length:e.s}).filter((_,si)=>STATE.sets[key(w.id,ei,si)]).length;
+    const complete = doneCount===e.s;
+    const plates = Array.from({length:e.s}).map((_,si)=>{
+      const on = !!STATE.sets[key(w.id,ei,si)];
+      return `<button type="button" class="plate-btn ${on?'on':''}" data-w="${w.id}" data-e="${ei}" data-s="${si}" aria-pressed="${on}" aria-label="Série ${si+1} de ${e.n}, ${on?'concluída':'não concluída'}">${si+1}</button>`;
+    }).join('');
+    const loadKey = `${w.id}:${ei}`;
+    const loadVal = STATE.load[loadKey] || '';
+    return `
+    <div class="card ${complete?'complete':''}" data-card="${w.id}:${ei}">
+      <div class="card-head">
+        <div>
+          <span class="card-num">Exercício ${ei+1}/${w.exercises.length}</span>
+          <p class="card-title">${e.n}</p>
+          <div class="badge-row">
+            <span class="badge">${e.s} séries</span>
+            <span class="badge">${e.r} reps</span>
+            <span class="badge">${e.cad}</span>
+            <button type="button" class="badge rest" data-rest="${e.rest}" data-name="${e.n}" aria-label="Iniciar cronômetro de descanso de ${e.rest} segundos para ${e.n}">⏱ ${e.rest}s descanso</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="tech">${e.tech}</div>
+        <div class="sets-row">
+          <span class="sets-label">Séries concluídas (${doneCount}/${e.s})</span>
+          <div class="plates">${plates}</div>
+        </div>
+        <div class="load-row">
+          <label for="load-${w.id}-${ei}">Carga usada</label>
+          <input id="load-${w.id}-${ei}" type="text" inputmode="decimal" placeholder="—" value="${loadVal}" data-loadkey="${loadKey}">
+          <span class="unit">kg</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="panel-head"><h2>${w.label}</h2><span class="panel-count">${w.day}</span></div>
+    <p class="panel-meta">${w.focus}</p>
+    <div class="barbell"><div class="sleeve"></div><div class="track">${segs}</div><div class="sleeve"></div></div>
+    ${cards}
+  `;
+  return el;
+}
+
+/* ================= SIMPLE PANEL (mobilidade/pós/core/yoga) ================= */
+function simpleTotal(tab){ return tab.groups.filter(g=>!g.info).reduce((a,g)=>a+g.items.length,0); }
+function simpleDone(tab){
+  let d=0;
+  tab.groups.forEach((g,gi)=>{ if(g.info) return; g.items.forEach((it,ii)=>{ if(STATE.simple[`${tab.id}:${gi}:${ii}`]) d++; }); });
+  return d;
+}
+function renderSimple(tab){
+  const el = document.createElement('section');
+  el.className = 'panel active';
+  const total = simpleTotal(tab), done = simpleDone(tab);
+  const segs = Array.from({length: total}).map((_,i)=>{
+    return `<div class="plate-seg ${i<done?'filled':''}"></div>`;
+  }).join('');
+
+  const groupsHtml = tab.groups.map((g,gi)=>{
+    if(g.info){
+      const items = g.items.map(it=>`<div class="diag-row"><div class="k">${it.k}</div><div class="v">${it.v}</div></div>`).join('');
+      return `<div class="group-label">${g.label}</div>${items}`;
+    }
+    const items = g.items.map((it,ii)=>{
+      const sk = `${tab.id}:${gi}:${ii}`;
+      const on = !!STATE.simple[sk];
+      return `
+      <button type="button" class="simple-card ${on?'on':''}" data-simple="${sk}" aria-pressed="${on}" aria-label="${it.n}, ${on?'concluído':'não concluído'}">
+        <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0c1f14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+        <span class="simple-content">
+          <span class="simple-title">${it.n}</span>
+          <span class="simple-sub">${it.sub}</span>
+          <span class="simple-desc">${it.d}</span>
+        </span>
+      </button>`;
+    }).join('');
+    return `<div class="group-label">${g.label}</div>${items}`;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="panel-head"><h2>${tab.label}</h2></div>
+    <p class="panel-meta">${tab.meta}</p>
+    <div class="barbell"><div class="sleeve"></div><div class="track">${segs}</div><div class="sleeve"></div></div>
+    ${groupsHtml}
+  `;
+  return el;
+}
+
+/* ================= RENDER ORCHESTRATION ================= */
+function renderAll(){
+  renderTabs();
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+  let panelEl;
+  if(ACTIVE==='dash') panelEl = renderDashboard();
+  else {
+    const w = WORKOUTS.find(x=>x.id===ACTIVE);
+    if(w) panelEl = renderWorkout(w);
+    else panelEl = renderSimple(SIMPLE_TABS.find(x=>x.id===ACTIVE));
+  }
+  main.appendChild(panelEl);
+  attachHandlers();
+  updateTabDots();
+  updateFooter();
+}
+
+function attachHandlers(){
+  document.querySelectorAll('.plate-btn').forEach(btn=>{
+    btn.onclick = ()=>{
+      const w = btn.dataset.w, e = btn.dataset.e, s = btn.dataset.s;
+      const k = key(w,e,s);
+      STATE.sets[k] = !STATE.sets[k];
+      saveState();
+      renderAll();
+    };
+  });
+  document.querySelectorAll('.load-row input').forEach(inp=>{
+    inp.oninput = ()=>{ STATE.load[inp.dataset.loadkey] = inp.value; saveState(); };
+  });
+  document.querySelectorAll('.simple-card').forEach(card=>{
+    card.onclick = ()=>{
+      const k = card.dataset.simple;
+      STATE.simple[k] = !STATE.simple[k];
+      saveState();
+      renderAll();
+    };
+  });
+  document.querySelectorAll('.badge.rest').forEach(b=>{
+    b.onclick = ()=> startTimer(parseInt(b.dataset.rest,10), b.dataset.name);
+  });
+}
+
+function updateTabDots(){
+  document.querySelectorAll('.tab-btn').forEach((btn,i)=>{
+    const t = ALL_TABS[i];
+    let full = false;
+    if(t.id==='dash') full = false;
+    else {
+      const w = WORKOUTS.find(x=>x.id===t.id);
+      if(w) full = doneSetsOf(w)===totalSetsOf(w) && totalSetsOf(w)>0;
+      else { const s = SIMPLE_TABS.find(x=>x.id===t.id); full = simpleDone(s)===simpleTotal(s) && simpleTotal(s)>0; }
+    }
+    btn.classList.toggle('done', full);
+  });
+}
+
+let lastCompleteTab = null;
+function updateFooter(){
+  let done=0, total=0, title='';
+  if(ACTIVE==='dash'){
+    title = 'Painel geral';
+    document.getElementById('sumSub').textContent = 'Diagnóstico, metas e nutrição de referência';
+    document.getElementById('ring').style.setProperty('--pct', 0);
+    document.getElementById('ringPct').textContent = '—';
+    document.getElementById('sumTitle').textContent = title;
+    return;
+  }
+  const w = WORKOUTS.find(x=>x.id===ACTIVE);
+  if(w){ total = totalSetsOf(w); done = doneSetsOf(w); title = w.label; }
+  else { const s = SIMPLE_TABS.find(x=>x.id===ACTIVE); total = simpleTotal(s); done = simpleDone(s); title = s.label; }
+  const pct = total ? Math.round((done/total)*100) : 0;
+  const ring = document.getElementById('ring');
+  ring.style.setProperty('--pct', pct);
+  document.getElementById('ringPct').textContent = pct+'%';
+  document.getElementById('sumTitle').textContent = pct===100 ? `${title} concluído 💪` : title;
+  document.getElementById('sumSub').textContent = `${done} de ${total} concluídos`;
+  if(pct===100 && lastCompleteTab!==ACTIVE){
+    lastCompleteTab = ACTIVE;
+    ring.classList.remove('celebrate'); void ring.offsetWidth; ring.classList.add('celebrate');
+    showToast(`${title} concluído — bom trabalho! 💪`);
+  } else if(pct<100 && lastCompleteTab===ACTIVE){
+    lastCompleteTab = null;
+  }
+}
+
+/* ================= RESET ================= */
+document.getElementById('resetBtn').onclick = ()=>{
+  if(ACTIVE==='dash') return;
+  const w = WORKOUTS.find(x=>x.id===ACTIVE);
+  if(w){
+    w.exercises.forEach((e,ei)=>{ for(let si=0; si<e.s; si++) delete STATE.sets[key(w.id,ei,si)]; });
+  } else {
+    const s = SIMPLE_TABS.find(x=>x.id===ACTIVE);
+    s.groups.forEach((g,gi)=>g.items.forEach((it,ii)=>{ delete STATE.simple[`${s.id}:${gi}:${ii}`]; }));
+  }
+  saveState();
+  renderAll();
+  showToast('Aba reiniciada');
+};
+
+/* ================= TIMER ================= */
+function startTimer(seconds, name){
+  clearInterval(timerInterval);
+  let remaining = seconds;
+  const bar = document.getElementById('timerBar');
+  const num = document.getElementById('timerNum');
+  bar.classList.add('show');
+  const fmt = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+  num.textContent = fmt(remaining);
+  timerInterval = setInterval(()=>{
+    remaining--;
+    if(remaining<=0){
+      clearInterval(timerInterval);
+      bar.classList.remove('show');
+      if(navigator.vibrate) navigator.vibrate([120,60,120]);
+      showToast(`Descanso do "${name}" acabou`);
+      return;
+    }
+    num.textContent = fmt(remaining);
+  }, 1000);
+}
+document.getElementById('timerCancel').onclick = ()=>{
+  clearInterval(timerInterval);
+  document.getElementById('timerBar').classList.remove('show');
+};
+
+/* ================= TOAST ================= */
+let toastTimeout;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+function suggestActiveTab(){
+  const day = new Date().getDay(); // 0=Dom,1=Seg,...6=Sáb
+  const map = {1:'a', 2:'b', 4:'c', 5:'d'};
+  if(map[day]) return map[day];
+  if(day===6){ // Sábado: D se ainda não feito hoje, senão Yoga
+    const d = WORKOUTS.find(x=>x.id==='d');
+    return (doneSetsOf(d) < totalSetsOf(d)) ? 'd' : 'yoga';
+  }
+  if(day===0) return 'yoga'; // Domingo
+  if(day===3) return 'core'; // Quarta: dia leve
+  return 'dash';
+}
+
+/* ================= INIT ================= */
+(async function init(){
+  await loadState();
+  ACTIVE = suggestActiveTab();
+  renderAll();
+})();
+</script>
+</body>
+</html>
